@@ -1,0 +1,53 @@
+[project]
+name = "modaic-cli"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = [
+    "typer>=0.15.0",
+    "pydantic>=2.12.5",
+    "requests>=2.32.0",
+    "tqdm>=4.66.0",
+    "dspy>=3.1.0",
+    "gitpython>=3.1.45",
+    "opik>=1.8.0",
+    "platformdirs>=4.3.8",
+    "safetensors>=0.7.0",
+    "tomlkit>=0.13.3",
+    "python-dotenv>=1.0.0",
+    "gepa>=0.0.22",
+    "datasets>=4.4.2",
+    "litellm>=1.80.11",
+    "instructor>=1.13.0",
+    "rich>=14.3.2",
+]
+
+[project.optional-dependencies]
+batch = [
+    "anthropic>=0.40.0",
+    "httpx>=0.27.0",
+    "together>=2.0.0a17",
+    "openai>=1.50.0",
+    "rich>=14.1.0",
+]
+probe = ["torch>=2.10.0"]
+server = ["fastapi>=0.115.0", "uvicorn>=0.30.0"]
+dev = ["pytest>=8.0", "ruff>=0.9"]
+all = ["modaic-cli[batch,probe,server]"]
+
+[project.scripts]
+modaic = "modaic_cli.cli._app:app"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/modaic_cli"]
+
+# ═══════════════════════════════════════════════════════════════
+# PYTEST
+# ═══════════════════════════════════════════════════════════════
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+xfail_strict = true
